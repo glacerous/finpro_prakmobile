@@ -1,3 +1,4 @@
+// model untuk satu item steam/cs2 beserta harga usd-nya
 class SteamAsset {
   final String name;
   final String category;
@@ -17,6 +18,7 @@ class SteamAsset {
     this.marketable = true,
   });
 
+  // bikin salinan item dengan harga baru tanpa mengubah properti lainnya
   SteamAsset copyWith({double? priceUsd}) => SteamAsset(
         name: name,
         category: category,

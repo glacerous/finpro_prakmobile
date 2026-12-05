@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import '../../controllers/vault_controller.dart';
-import '../../core/constants/colors.dart';
 import '../../core/constants/typography.dart';
 import '../../core/widgets/vault_back_button.dart';
 
@@ -69,17 +68,18 @@ class _VaultConverterScreenState extends State<VaultConverterScreen>
     final inputAmount = double.tryParse(_amountController.text.trim()) ?? 0.0;
 
     return Scaffold(
-      backgroundColor: VaultColors.background,
+      // warna background halaman converter
+      backgroundColor: Color(0xFFFAF9F6),
       appBar: AppBar(
-        backgroundColor: VaultColors.background,
+        backgroundColor: Color(0xFFFAF9F6),
         elevation: 0,
         leading: const VaultBackButton(),
         title: Text('Currency & Timezone', style: VaultTypography.sectionTitle),
         bottom: TabBar(
           controller: _tabController,
-          labelColor: VaultColors.ink,
-          unselectedLabelColor: VaultColors.ink2,
-          indicatorColor: VaultColors.accent,
+          labelColor: Color(0xFF141413),
+          unselectedLabelColor: Color(0xFF73716A),
+          indicatorColor: Color(0xFFC0A85C),
           tabs: const [
             Tab(text: 'Currency'),
             Tab(text: 'Timezone'),
@@ -98,15 +98,15 @@ class _VaultConverterScreenState extends State<VaultConverterScreen>
                 Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: VaultColors.card,
+                    color: Color(0xFFFFFFFF),
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: VaultColors.hairline),
+                    border: Border.all(color: Color(0xFFEBE8E0)),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text('SOURCE AMOUNT',
-                          style: VaultTypography.mono(fontSize: 10, color: VaultColors.ink2)),
+                          style: VaultTypography.mono(fontSize: 10, color: Color(0xFF73716A))),
                       const SizedBox(height: 8),
                       TextField(
                         controller: _amountController,
@@ -125,9 +125,9 @@ class _VaultConverterScreenState extends State<VaultConverterScreen>
                           return ChoiceChip(
                             label: Text(c),
                             selected: sel,
-                            selectedColor: VaultColors.ink,
+                            selectedColor: Color(0xFF141413),
                             labelStyle: TextStyle(
-                              color: sel ? Colors.white : VaultColors.ink,
+                              color: sel ? Colors.white : Color(0xFF141413),
                             ),
                             onSelected: (_) => setState(() => _sourceCurrency = c),
                           );
@@ -149,9 +149,9 @@ class _VaultConverterScreenState extends State<VaultConverterScreen>
                         margin: const EdgeInsets.only(bottom: 10),
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
-                          color: VaultColors.card,
+                          color: Color(0xFFFFFFFF),
                           borderRadius: BorderRadius.circular(14),
-                          border: Border.all(color: VaultColors.hairline),
+                          border: Border.all(color: Color(0xFFEBE8E0)),
                         ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -183,15 +183,15 @@ class _VaultConverterScreenState extends State<VaultConverterScreen>
                 Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: VaultColors.card,
+                    color: Color(0xFFFFFFFF),
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: VaultColors.hairline),
+                    border: Border.all(color: Color(0xFFEBE8E0)),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text('SOURCE TIME ($_sourceZone)',
-                          style: VaultTypography.mono(fontSize: 10, color: VaultColors.ink2)),
+                          style: VaultTypography.mono(fontSize: 10, color: Color(0xFF73716A))),
                       const SizedBox(height: 10),
                       ElevatedButton.icon(
                         onPressed: () async {
@@ -209,8 +209,8 @@ class _VaultConverterScreenState extends State<VaultConverterScreen>
                           '${_selectedTime.minute.toString().padLeft(2, '0')}',
                         ),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: VaultColors.primaryButton,
-                          foregroundColor: VaultColors.primaryButtonInk,
+                          backgroundColor: Color(0xFF141413),
+                          foregroundColor: Color(0xFFFFFFFF),
                         ),
                       ),
                       const SizedBox(height: 12),
@@ -221,9 +221,9 @@ class _VaultConverterScreenState extends State<VaultConverterScreen>
                           return ChoiceChip(
                             label: Text(z),
                             selected: sel,
-                            selectedColor: VaultColors.ink,
+                            selectedColor: Color(0xFF141413),
                             labelStyle: TextStyle(
-                              color: sel ? Colors.white : VaultColors.ink,
+                              color: sel ? Colors.white : Color(0xFF141413),
                             ),
                             onSelected: (_) => setState(() => _sourceZone = z),
                           );
@@ -238,9 +238,9 @@ class _VaultConverterScreenState extends State<VaultConverterScreen>
                     margin: const EdgeInsets.only(bottom: 10),
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      color: VaultColors.card,
+                      color: Color(0xFFFFFFFF),
                       borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: VaultColors.hairline),
+                      border: Border.all(color: Color(0xFFEBE8E0)),
                     ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -251,7 +251,7 @@ class _VaultConverterScreenState extends State<VaultConverterScreen>
                           style: VaultTypography.mono(
                             fontSize: 18,
                             fontWeight: FontWeight.w700,
-                            color: VaultColors.accent,
+                            color: Color(0xFFC0A85C),
                           ),
                         ),
                       ],

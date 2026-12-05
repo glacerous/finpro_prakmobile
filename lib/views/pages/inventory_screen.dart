@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import '../../controllers/vault_controller.dart';
-import '../../core/constants/colors.dart';
 import '../../core/constants/typography.dart';
 import '../../core/widgets/valto_mascot.dart';
 import '../../core/widgets/vault_back_button.dart';
@@ -11,33 +10,27 @@ import '../modals/manual_asset_modal.dart';
 class InventoryScreen extends StatelessWidget {
   InventoryScreen({super.key});
 
+  // ambil instance vaultcontroller yang sudah didaftarkan di rootbinding
   final VaultController vaultController = Get.find<VaultController>();
-
-  bool _isExpiringSoon(String expiryDate) {
-    try {
-      final dt = DateTime.parse(expiryDate);
-      return dt.difference(DateTime.now()).inDays <= 60;
-    } catch (_) {
-      return false;
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: VaultColors.background,
+      // warna background halaman inventory
+      backgroundColor: Color(0xFFFAF9F6),
       appBar: AppBar(
-        backgroundColor: VaultColors.background,
+        backgroundColor: Color(0xFFFAF9F6),
         elevation: 0,
         leading: const VaultBackButton(),
         title: Text('Hardware & Devices', style: VaultTypography.sectionTitle),
         actions: [
           IconButton(
-            icon: const Icon(Icons.add_circle_outline_rounded, color: VaultColors.ink),
+            icon: const Icon(Icons.add_circle_outline_rounded, color: Color(0xFF141413)),
             onPressed: () => ManualAssetModal.show(context),
           ),
         ],
       ),
+      // obx otomatis rebuild halaman ini setiap ada perubahan data hive di vaultcontroller
       body: Obx(() {
         final items = vaultController.items;
         return Column(
@@ -47,7 +40,7 @@ class InventoryScreen extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  color: VaultColors.ink,
+                  color: Color(0xFF141413),
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Row(
@@ -61,7 +54,7 @@ class InventoryScreen extends StatelessWidget {
                             style: VaultTypography.mono(
                               fontSize: 10,
                               letterSpacing: 1.4,
-                              color: VaultColors.accent,
+                              color: Color(0xFFC0A85C),
                             ),
                           ),
                           const SizedBox(height: 6),
@@ -76,7 +69,7 @@ class InventoryScreen extends StatelessWidget {
                           const SizedBox(height: 2),
                           Text(
                             '${items.length} perangkat terdaftar di vault',
-                            style: VaultTypography.sans(fontSize: 11, color: VaultColors.ink3),
+                            style: VaultTypography.sans(fontSize: 11, color: Color(0xFFA6A49B)),
                           ),
                         ],
                       ),
@@ -100,19 +93,23 @@ class InventoryScreen extends StatelessWidget {
                         ],
                       ),
                     )
+                  // tampilkan daftar perangkat dari hive memakai listview.builder
                   : ListView.builder(
                       padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
                       itemCount: items.length,
                       itemBuilder: (context, index) {
                         final item = items[index];
-                        final expiring = _isExpiringSoon(item.warrantyExpiryDate);
+                        final (bg, fg) = VaultController.warrantyColors(
+                          item.warrantyExpiryDate,
+                        );
                         return Container(
                           margin: const EdgeInsets.only(bottom: 10),
                           padding: const EdgeInsets.all(14),
                           decoration: BoxDecoration(
-                            color: VaultColors.card,
+                            // warna card item hardware
+                            color: Color(0xFFFFFFFF),
                             borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: VaultColors.hairline),
+                            border: Border.all(color: Color(0xFFEBE8E0)),
                           ),
                           child: Row(
                             children: [
@@ -120,13 +117,13 @@ class InventoryScreen extends StatelessWidget {
                                 width: 42,
                                 height: 42,
                                 decoration: BoxDecoration(
-                                  color: expiring ? VaultColors.warnBg : VaultColors.posBg,
+                                  color: bg,
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                                 child: Icon(
                                   Icons.laptop_mac_rounded,
                                   size: 20,
-                                  color: expiring ? VaultColors.warn : VaultColors.pos,
+                                  color: fg,
                                 ),
                               ),
                               const SizedBox(width: 12),
@@ -146,22 +143,24 @@ class InventoryScreen extends StatelessWidget {
                                       style: VaultTypography.mono(
                                         fontSize: 12.5,
                                         fontWeight: FontWeight.w700,
-                                        color: VaultColors.ink,
+                                        color: Color(0xFF141413),
                                       ),
                                     ),
                                   ],
                                 ),
                               ),
+                              // buka modal form dalam mode edit dengan mengirim index dan data item
                               IconButton(
-                                icon: const Icon(Icons.edit_outlined, size: 19, color: VaultColors.accent),
+                                icon: const Icon(Icons.edit_outlined, size: 19, color: Color(0xFFC0A85C)),
                                 onPressed: () => ManualAssetModal.show(
                                   context,
                                   editIndex: index,
                                   editItem: item,
                                 ),
                               ),
+                              // hapus item dari box hive berdasarkan index-nya
                               IconButton(
-                                icon: const Icon(Icons.delete_outline, size: 19, color: VaultColors.neg),
+                                icon: const Icon(Icons.delete_outline, size: 19, color: Color(0xFFDC2626)),
                                 onPressed: () {
                                   HapticFeedback.mediumImpact();
                                   vaultController.deleteItem(index);
@@ -177,13 +176,14 @@ class InventoryScreen extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
               child: SizedBox(
                 width: double.infinity,
+                // buka modal form kosong untuk menambah perangkat baru ke hive
                 child: ElevatedButton.icon(
                   onPressed: () => ManualAssetModal.show(context),
                   icon: const Icon(Icons.add),
                   label: const Text('Add Hardware / Warranty'),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: VaultColors.primaryButton,
-                    foregroundColor: VaultColors.primaryButtonInk,
+                    backgroundColor: Color(0xFF141413),
+                    foregroundColor: Color(0xFFFFFFFF),
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     elevation: 0,
                     shape: RoundedRectangleBorder(

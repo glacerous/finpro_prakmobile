@@ -4,7 +4,6 @@ import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../controllers/steam_controller.dart';
 import '../../controllers/vault_controller.dart';
-import '../../core/constants/colors.dart';
 import '../../core/constants/typography.dart';
 import '../../core/widgets/valto_mascot.dart';
 import '../../models/user.dart';
@@ -29,7 +28,7 @@ class ProfilePage extends StatelessWidget {
     HapticFeedback.mediumImpact();
     showModalBottomSheet(
       context: context,
-      backgroundColor: VaultColors.card,
+      backgroundColor: Color(0xFFFFFFFF),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -57,7 +56,7 @@ class ProfilePage extends StatelessWidget {
                     child: OutlinedButton(
                       onPressed: () => Navigator.pop(ctx),
                       style: OutlinedButton.styleFrom(
-                        side: const BorderSide(color: VaultColors.hairline),
+                        side: const BorderSide(color: Color(0xFFEBE8E0)),
                         padding: const EdgeInsets.symmetric(vertical: 14),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
@@ -76,7 +75,7 @@ class ProfilePage extends StatelessWidget {
                       icon: const Icon(Icons.logout_rounded, size: 16),
                       label: const Text('Sign Out'),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: VaultColors.neg,
+                        backgroundColor: Color(0xFFDC2626),
                         foregroundColor: Colors.white,
                         padding: const EdgeInsets.symmetric(vertical: 14),
                         elevation: 0,
@@ -104,14 +103,14 @@ class ProfilePage extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       child: Row(
         children: [
-          Icon(icon, size: 18, color: VaultColors.ink2),
+          Icon(icon, size: 18, color: Color(0xFF73716A)),
           const SizedBox(width: 12),
           Expanded(
             child: Text(label, style: VaultTypography.cardLabel),
           ),
           Text(
             value,
-            style: VaultTypography.mono(fontSize: 12, color: VaultColors.ink2),
+            style: VaultTypography.mono(fontSize: 12, color: Color(0xFF73716A)),
           ),
         ],
       ),
@@ -121,9 +120,10 @@ class ProfilePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: VaultColors.background,
+      // warna background halaman profile
+      backgroundColor: Color(0xFFFAF9F6),
       appBar: AppBar(
-        backgroundColor: VaultColors.background,
+        backgroundColor: Color(0xFFFAF9F6),
         elevation: 0,
         centerTitle: false,
         title: Text(
@@ -132,7 +132,7 @@ class ProfilePage extends StatelessWidget {
             fontSize: 22,
             fontWeight: FontWeight.w800,
             letterSpacing: -0.5,
-            color: VaultColors.ink,
+            color: Color(0xFF141413),
           ),
         ),
       ),
@@ -147,8 +147,8 @@ class ProfilePage extends StatelessWidget {
                 height: 92,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: VaultColors.cardHover,
-                  border: Border.all(color: VaultColors.accent, width: 2.5),
+                  color: Color(0xFFF4F3EE),
+                  border: Border.all(color: Color(0xFFC0A85C), width: 2.5),
                 ),
                 alignment: Alignment.center,
                 child: const ValtoMascot(size: 58, mood: ValtoMood.happy),
@@ -161,19 +161,19 @@ class ProfilePage extends StatelessWidget {
                 style: VaultTypography.sans(
                   fontSize: 20,
                   fontWeight: FontWeight.w700,
-                  color: VaultColors.ink,
+                  color: Color(0xFF141413),
                 ),
               ),
               const SizedBox(height: 2),
               Text(
                 '@${user1.username}',
-                style: VaultTypography.mono(fontSize: 13, color: VaultColors.ink2),
+                style: VaultTypography.mono(fontSize: 13, color: Color(0xFF73716A)),
               ),
               const SizedBox(height: 10),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
                 decoration: BoxDecoration(
-                  color: VaultColors.posBg,
+                  color: Color(0xFFDCFCE7),
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text('VERIFIED MEMBER', style: VaultTypography.badgeLabel),
@@ -189,16 +189,16 @@ class ProfilePage extends StatelessWidget {
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0.8,
-                    color: VaultColors.ink2,
+                    color: Color(0xFF73716A),
                   ),
                 ),
               ),
               const SizedBox(height: 10),
               Container(
                 decoration: BoxDecoration(
-                  color: VaultColors.card,
+                  color: Color(0xFFFFFFFF),
                   borderRadius: BorderRadius.circular(18),
-                  border: Border.all(color: VaultColors.hairline),
+                  border: Border.all(color: Color(0xFFEBE8E0)),
                 ),
                 child: Column(
                   children: [
@@ -207,13 +207,13 @@ class ProfilePage extends StatelessWidget {
                       label: 'Username',
                       value: '@${user1.username}',
                     ),
-                    const Divider(height: 1, color: VaultColors.hairline),
+                    const Divider(height: 1, color: Color(0xFFEBE8E0)),
                     _infoRow(
                       icon: Icons.location_on_outlined,
                       label: 'Wilayah Layanan',
                       value: 'Yogyakarta, ID',
                     ),
-                    const Divider(height: 1, color: VaultColors.hairline),
+                    const Divider(height: 1, color: Color(0xFFEBE8E0)),
                     Obx(
                       () => _infoRow(
                         icon: Icons.lock_outline_rounded,
@@ -221,7 +221,7 @@ class ProfilePage extends StatelessWidget {
                         value: '${vaultController.items.length} perangkat',
                       ),
                     ),
-                    const Divider(height: 1, color: VaultColors.hairline),
+                    const Divider(height: 1, color: Color(0xFFEBE8E0)),
                     Obx(
                       () => _infoRow(
                         icon: Icons.sports_esports_outlined,
@@ -242,7 +242,7 @@ class ProfilePage extends StatelessWidget {
                   icon: const Icon(Icons.logout_rounded),
                   label: const Text('Lock & Logout'),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: VaultColors.neg,
+                    backgroundColor: Color(0xFFDC2626),
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     elevation: 0,

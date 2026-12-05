@@ -24,13 +24,13 @@ class ManualAssetModal {
               ? VaultTypography.sans(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
-                  color: VaultColors.ink,
+                  color: Color(0xFF141413),
                 )
               : null,
           hintText: hint,
-          hintStyle: VaultTypography.sans(fontSize: 13, color: VaultColors.ink3),
+          hintStyle: VaultTypography.sans(fontSize: 13, color: Color(0xFFA6A49B)),
           filled: true,
-          fillColor: VaultColors.cardHover,
+          fillColor: Color(0xFFF4F3EE),
           contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
@@ -45,7 +45,7 @@ class ManualAssetModal {
             style: VaultTypography.mono(
               fontSize: 10,
               letterSpacing: 1,
-              color: VaultColors.ink2,
+              color: Color(0xFF73716A),
             ),
           ),
         );
@@ -53,7 +53,7 @@ class ManualAssetModal {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: VaultColors.card,
+      backgroundColor: Color(0xFFFFFFFF),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
       ),
@@ -75,7 +75,7 @@ class ManualAssetModal {
                     width: 38,
                     height: 4,
                     decoration: BoxDecoration(
-                      color: VaultColors.hairline,
+                      color: Color(0xFFEBE8E0),
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ),
@@ -89,12 +89,12 @@ class ManualAssetModal {
                         Container(
                           padding: const EdgeInsets.all(7),
                           decoration: BoxDecoration(
-                            color: VaultColors.badgeBg,
+                            color: Color(0xFFFEF3C7),
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: const Icon(
                             Icons.add_box_rounded,
-                            color: VaultColors.accent,
+                            color: Color(0xFFC0A85C),
                             size: 20,
                           ),
                         ),
@@ -107,7 +107,7 @@ class ManualAssetModal {
                               style: VaultTypography.mono(
                                 fontSize: 10,
                                 letterSpacing: 1.1,
-                                color: VaultColors.accent,
+                                color: Color(0xFFC0A85C),
                               ),
                             ),
                             Text(
@@ -122,7 +122,7 @@ class ManualAssetModal {
                       ],
                     ),
                     IconButton(
-                      icon: const Icon(Icons.close_rounded, color: VaultColors.ink2),
+                      icon: const Icon(Icons.close_rounded, color: Color(0xFF73716A)),
                       onPressed: () => Navigator.pop(ctx),
                     ),
                   ],
@@ -142,7 +142,7 @@ class ManualAssetModal {
                           margin: const EdgeInsets.only(right: 6),
                           padding: const EdgeInsets.symmetric(vertical: 9),
                           decoration: BoxDecoration(
-                            color: sel ? VaultColors.ink : VaultColors.cardHover,
+                            color: sel ? Color(0xFF141413) : Color(0xFFF4F3EE),
                             borderRadius: BorderRadius.circular(10),
                           ),
                           alignment: Alignment.center,
@@ -151,7 +151,7 @@ class ManualAssetModal {
                             style: VaultTypography.sans(
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
-                              color: sel ? Colors.white : VaultColors.ink2,
+                              color: sel ? Colors.white : Color(0xFF73716A),
                             ),
                           ),
                         ),
@@ -213,7 +213,7 @@ class ManualAssetModal {
                         VaultToast.show(
                           context,
                           icon: Icons.error_outline_rounded,
-                          iconColor: VaultColors.neg,
+                          iconColor: Color(0xFFDC2626),
                           message: 'Nama perangkat wajib diisi.',
                         );
                         return;
@@ -249,8 +249,8 @@ class ManualAssetModal {
                       }
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: VaultColors.primaryButton,
-                      foregroundColor: VaultColors.primaryButtonInk,
+                      backgroundColor: Color(0xFF141413),
+                      foregroundColor: Color(0xFFFFFFFF),
                       padding: const EdgeInsets.symmetric(vertical: 16),
                       elevation: 0,
                       shape: RoundedRectangleBorder(

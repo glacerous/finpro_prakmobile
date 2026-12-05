@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../routes/app_routes.dart';
-import '../constants/colors.dart';
 
 class VaultBackButton extends StatelessWidget {
   const VaultBackButton({super.key});
@@ -9,7 +8,7 @@ class VaultBackButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return IconButton(
-      icon: const Icon(Icons.arrow_back_rounded, color: VaultColors.ink),
+      icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF141413)),
       onPressed: () {
         if (Navigator.canPop(context)) {
           Navigator.pop(context);

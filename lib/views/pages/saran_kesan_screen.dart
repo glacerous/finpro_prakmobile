@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../../core/constants/colors.dart';
 import '../../core/constants/typography.dart';
 
 class SaranKesanScreen extends StatelessWidget {
@@ -8,7 +7,8 @@ class SaranKesanScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: VaultColors.background,
+      // warna background halaman saran & kesan
+      backgroundColor: Color(0xFFFAF9F6),
       body: SafeArea(
         child: SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
@@ -25,22 +25,22 @@ class SaranKesanScreen extends StatelessWidget {
                       fontSize: 16,
                       fontWeight: FontWeight.w800,
                       letterSpacing: 1.5,
-                      color: VaultColors.ink,
+                      color: Color(0xFF141413),
                     ),
                   ),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                     decoration: BoxDecoration(
-                      color: VaultColors.card,
+                      color: Color(0xFFFFFFFF),
                       borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: VaultColors.hairline),
+                      border: Border.all(color: Color(0xFFEBE8E0)),
                     ),
                     child: Text(
                       'PAM 2026',
                       style: VaultTypography.mono(
                         fontSize: 10,
                         fontWeight: FontWeight.w700,
-                        color: VaultColors.accent,
+                        color: Color(0xFFC0A85C),
                       ),
                     ),
                   ),
@@ -53,22 +53,22 @@ class SaranKesanScreen extends StatelessWidget {
                   fontSize: 28,
                   fontWeight: FontWeight.w700,
                   letterSpacing: -0.6,
-                  color: VaultColors.ink,
+                  color: Color(0xFF141413),
                 ),
               ),
               const SizedBox(height: 4),
               Text(
                 'Refleksi pembelajaran mata kuliah Pemrograman Aplikasi Mobile.',
-                style: VaultTypography.sans(fontSize: 13, color: VaultColors.ink2),
+                style: VaultTypography.sans(fontSize: 13, color: Color(0xFF73716A)),
               ),
               const SizedBox(height: 20),
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
-                  color: VaultColors.card,
+                  color: Color(0xFFFFFFFF),
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: VaultColors.hairline),
+                  border: Border.all(color: Color(0xFFEBE8E0)),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -80,7 +80,7 @@ class SaranKesanScreen extends StatelessWidget {
                           style: VaultTypography.mono(
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
-                            color: VaultColors.accent,
+                            color: Color(0xFFC0A85C),
                           ),
                         ),
                         const SizedBox(width: 8),
@@ -88,7 +88,7 @@ class SaranKesanScreen extends StatelessWidget {
                           '/',
                           style: VaultTypography.mono(
                             fontSize: 12,
-                            color: VaultColors.hairline,
+                            color: Color(0xFFEBE8E0),
                           ),
                         ),
                         const SizedBox(width: 8),
@@ -98,7 +98,7 @@ class SaranKesanScreen extends StatelessWidget {
                             fontSize: 11,
                             fontWeight: FontWeight.w700,
                             letterSpacing: 1.1,
-                            color: VaultColors.ink,
+                            color: Color(0xFF141413),
                           ),
                         ),
                       ],
@@ -109,7 +109,7 @@ class SaranKesanScreen extends StatelessWidget {
                       style: VaultTypography.sans(
                         fontSize: 13,
                         height: 1.6,
-                        color: VaultColors.body,
+                        color: Color(0xFF52504B),
                       ),
                     ),
                   ],
@@ -120,9 +120,9 @@ class SaranKesanScreen extends StatelessWidget {
                 width: double.infinity,
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
-                  color: VaultColors.card,
+                  color: Color(0xFFFFFFFF),
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: VaultColors.hairline),
+                  border: Border.all(color: Color(0xFFEBE8E0)),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -134,7 +134,7 @@ class SaranKesanScreen extends StatelessWidget {
                           style: VaultTypography.mono(
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
-                            color: VaultColors.accent,
+                            color: Color(0xFFC0A85C),
                           ),
                         ),
                         const SizedBox(width: 8),
@@ -142,7 +142,7 @@ class SaranKesanScreen extends StatelessWidget {
                           '/',
                           style: VaultTypography.mono(
                             fontSize: 12,
-                            color: VaultColors.hairline,
+                            color: Color(0xFFEBE8E0),
                           ),
                         ),
                         const SizedBox(width: 8),
@@ -152,7 +152,7 @@ class SaranKesanScreen extends StatelessWidget {
                             fontSize: 11,
                             fontWeight: FontWeight.w700,
                             letterSpacing: 1.1,
-                            color: VaultColors.ink,
+                            color: Color(0xFF141413),
                           ),
                         ),
                       ],
@@ -163,7 +163,7 @@ class SaranKesanScreen extends StatelessWidget {
                       style: VaultTypography.sans(
                         fontSize: 13,
                         height: 1.6,
-                        color: VaultColors.body,
+                        color: Color(0xFF52504B),
                       ),
                     ),
                   ],

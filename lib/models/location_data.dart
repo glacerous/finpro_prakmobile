@@ -1,3 +1,4 @@
+// model untuk menyimpan data lokasi dan koordinat service center resmi
 class LocationData {
   final String name;
   final String brand;
@@ -14,6 +15,7 @@ class LocationData {
   });
 }
 
+// daftar lokasi dummy service center di yogyakarta untuk perhitungan jarak lbs
 const List<LocationData> dummyLocations = [
   LocationData(
     name: 'Asus Service Center Jogja',

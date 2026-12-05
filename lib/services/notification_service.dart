@@ -4,6 +4,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 
+// singleton agar hanya ada satu instance notificationservice di seluruh aplikasi
 class NotificationService {
   static final NotificationService _instance = NotificationService._internal();
   factory NotificationService() => _instance;
@@ -12,6 +13,7 @@ class NotificationService {
   final FlutterLocalNotificationsPlugin notificationPlugin =
       FlutterLocalNotificationsPlugin();
 
+  // siapkan timezone lokal, izin notifikasi/alarm, dan channel android saat app mulai
   Future<void> init() async {
     if (kIsWeb) return;
     tz.initializeTimeZones();
@@ -36,6 +38,7 @@ class NotificationService {
     await androidPlatform?.createNotificationChannel(channel);
   }
 
+  // tampilkan notifikasi langsung saat tombol ditekan memakai .show()
   Future<void> showInstantNotification({
     required String title,
     required String body,
@@ -51,6 +54,7 @@ class NotificationService {
     await notificationPlugin.show(0, title, body, notifDetails);
   }
 
+  // jadwalkan notifikasi di waktu tertentu memakai zonedschedule agar tetap muncul saat app ditutup
   Future<void> scheduleNotification({
     required int id,
     required String title,

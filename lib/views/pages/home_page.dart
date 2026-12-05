@@ -5,7 +5,6 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import '../../controllers/steam_controller.dart';
 import '../../controllers/vault_controller.dart';
-import '../../core/constants/colors.dart';
 import '../../core/constants/typography.dart';
 import '../../core/widgets/valto_mascot.dart';
 import '../../routes/app_routes.dart';
@@ -15,7 +14,7 @@ class HomePage extends StatelessWidget {
   static const Widget _pillarDivider = Divider(
     height: 1,
     thickness: 1,
-    color: VaultColors.hairline,
+    color: Color(0xFFEBE8E0),
     indent: 68,
     endIndent: 16,
   );
@@ -24,6 +23,7 @@ class HomePage extends StatelessWidget {
 
   HomePage({super.key, required this.nama});
 
+  // ambil controller yang sudah didaftarkan oleh rootbinding
   final VaultController vaultController = Get.find<VaultController>();
   final SteamController steamController = Get.find<SteamController>();
 
@@ -35,6 +35,7 @@ class HomePage extends StatelessWidget {
     return 'Selamat Malam';
   }
 
+  // widget kotak tombol cepat (add asset & service radar)
   Widget _buildActionTile({
     required IconData icon,
     required String label,
@@ -48,14 +49,15 @@ class HomePage extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 14),
         decoration: BoxDecoration(
-          color: VaultColors.cardHover,
+          // warna card tombol quick action
+          color: Color(0xFFF4F3EE),
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: VaultColors.hairline),
+          border: Border.all(color: Color(0xFFEBE8E0)),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon, size: 18, color: VaultColors.ink),
+            Icon(icon, size: 18, color: Color(0xFF141413)),
             const SizedBox(width: 8),
             Text(label, style: VaultTypography.cardLabel),
           ],
@@ -64,6 +66,7 @@ class HomePage extends StatelessWidget {
     );
   }
 
+  // widget baris menu fitur di bagian your vault spaces
   Widget _buildPillarRow({
     required IconData icon,
     required Color iconColor,
@@ -88,7 +91,7 @@ class HomePage extends StatelessWidget {
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: VaultColors.hairline),
+                border: Border.all(color: Color(0xFFEBE8E0)),
               ),
               child: Icon(icon, size: 20, color: iconColor),
             ),
@@ -114,11 +117,11 @@ class HomePage extends StatelessWidget {
               style: VaultTypography.mono(
                 fontSize: 11.5,
                 fontWeight: FontWeight.w700,
-                color: VaultColors.accentWarm,
+                color: Color(0xFFD97706),
               ),
             ),
             const SizedBox(width: 4),
-            const Icon(Icons.chevron_right_rounded, size: 18, color: VaultColors.ink3),
+            const Icon(Icons.chevron_right_rounded, size: 18, color: Color(0xFFA6A49B)),
           ],
         ),
       ),
@@ -130,6 +133,7 @@ class HomePage extends StatelessWidget {
     final now = DateTime.now();
 
     return Scaffold(
+      // warna background utama halaman home
       backgroundColor: Colors.white,
       body: SingleChildScrollView(
         child: Column(
@@ -137,6 +141,7 @@ class HomePage extends StatelessWidget {
             // 1. SCENIC ALPINE DAWN HEADER
             Stack(
               children: [
+                // gambar header background
                 Positioned.fill(
                   child: Image.asset(
                     'assets/images/cloud_sea.png',
@@ -192,7 +197,7 @@ class HomePage extends StatelessWidget {
                                 style: VaultTypography.mono(
                                   fontSize: 10,
                                   fontWeight: FontWeight.w700,
-                                  color: VaultColors.ink,
+                                  color: Color(0xFF141413),
                                 ),
                               ),
                             ),
@@ -234,6 +239,7 @@ class HomePage extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: 16),
+                        // obx otomatis update angka total kekayaan kalau data di controller berubah
                         Obx(() {
                           final visible = vaultController.isBalanceVisible.value;
                           final netWorth = vaultController.totalValuation +
@@ -357,6 +363,7 @@ class HomePage extends StatelessWidget {
               child: Container(
                 width: double.infinity,
                 decoration: const BoxDecoration(
+                  // warna background card bagian bawah (isi utama)
                   color: Colors.white,
                   borderRadius: BorderRadius.vertical(top: Radius.circular(32)),
                   boxShadow: [
@@ -380,7 +387,7 @@ class HomePage extends StatelessWidget {
                           style: VaultTypography.mono(
                             fontSize: 10.5,
                             letterSpacing: 1.2,
-                            color: VaultColors.ink2,
+                            color: Color(0xFF73716A),
                           ),
                         ),
                         Row(
@@ -390,7 +397,7 @@ class HomePage extends StatelessWidget {
                               () => Container(
                                 padding: const EdgeInsets.all(3),
                                 decoration: BoxDecoration(
-                                  color: VaultColors.cardHover,
+                                  color: Color(0xFFF4F3EE),
                                   borderRadius: BorderRadius.circular(10),
                                 ),
                                 child: Row(
@@ -418,7 +425,7 @@ class HomePage extends StatelessWidget {
                                             fontWeight:
                                                 isSel ? FontWeight.w700 : FontWeight.w500,
                                             color:
-                                                isSel ? VaultColors.ink : VaultColors.ink2,
+                                                isSel ? Color(0xFF141413) : Color(0xFF73716A),
                                           ),
                                         ),
                                       ),
@@ -433,14 +440,14 @@ class HomePage extends StatelessWidget {
                               child: Container(
                                 padding: const EdgeInsets.all(5),
                                 decoration: BoxDecoration(
-                                  color: VaultColors.cardHover,
+                                  color: Color(0xFFF4F3EE),
                                   borderRadius: BorderRadius.circular(8),
-                                  border: Border.all(color: VaultColors.hairline),
+                                  border: Border.all(color: Color(0xFFEBE8E0)),
                                 ),
                                 child: const Icon(
                                   Icons.calculate_outlined,
                                   size: 15,
-                                  color: VaultColors.accent,
+                                  color: Color(0xFFC0A85C),
                                 ),
                               ),
                             ),
@@ -461,7 +468,7 @@ class HomePage extends StatelessWidget {
                               'No assets tracked yet. Add an asset to start.',
                               style: VaultTypography.sans(
                                 fontSize: 12,
-                                color: VaultColors.ink3,
+                                color: Color(0xFFA6A49B),
                               ),
                             ),
                           ),
@@ -475,24 +482,27 @@ class HomePage extends StatelessWidget {
                               const Divider(
                                 height: 18,
                                 thickness: 1,
-                                color: VaultColors.hairline,
+                                color: Color(0xFFEBE8E0),
                               ),
                             Builder(
                               builder: (_) {
                                 final item = list[list.length - 1 - i];
+                                final (bg, fg) = VaultController.warrantyColors(
+                                  item.warrantyExpiryDate,
+                                );
                                 return Row(
                                   children: [
                                     Container(
                                       width: 36,
                                       height: 36,
                                       decoration: BoxDecoration(
-                                        color: VaultColors.posBg,
+                                        color: bg,
                                         borderRadius: BorderRadius.circular(10),
                                       ),
-                                      child: const Icon(
+                                      child: Icon(
                                         Icons.verified_user_outlined,
                                         size: 18,
-                                        color: VaultColors.pos,
+                                        color: fg,
                                       ),
                                     ),
                                     const SizedBox(width: 12),
@@ -525,7 +535,7 @@ class HomePage extends StatelessWidget {
                     }),
                     const SizedBox(height: 18),
 
-                    // Quick Action Buttons (2-button row, exact original style)
+                    // tombol cepat 2 kolom (add asset & service radar)
                     Row(
                       children: [
                         Expanded(
@@ -553,23 +563,24 @@ class HomePage extends StatelessWidget {
                       style: VaultTypography.mono(
                         fontSize: 10.5,
                         letterSpacing: 1.2,
-                        color: VaultColors.ink2,
+                        color: Color(0xFF73716A),
                       ),
                     ),
                     const SizedBox(height: 12),
 
                     Container(
                       decoration: BoxDecoration(
-                        color: VaultColors.cardHover,
+                        // warna card daftar your vault spaces
+                        color: Color(0xFFF4F3EE),
                         borderRadius: BorderRadius.circular(24),
-                        border: Border.all(color: VaultColors.hairline),
+                        border: Border.all(color: Color(0xFFEBE8E0)),
                       ),
                       child: Column(
                         children: [
                           Obx(
                             () => _buildPillarRow(
                               icon: Icons.sports_esports_rounded,
-                              iconColor: VaultColors.accent,
+                              iconColor: Color(0xFFC0A85C),
                               title: 'Steam & Gaming Vault',
                               subtitle: '${steamController.assets.length} CS2 items · Live Steam API',
                               value: vaultController.formatAmount(steamController.totalSteamValue),
@@ -580,7 +591,7 @@ class HomePage extends StatelessWidget {
                           Obx(
                             () => _buildPillarRow(
                               icon: Icons.laptop_mac_rounded,
-                              iconColor: VaultColors.ink,
+                              iconColor: Color(0xFF141413),
                               title: 'Hardware & Devices',
                               subtitle: 'Equipment, serials & warranty expiry',
                               value: vaultController.formatAmount(vaultController.totalValuation),
@@ -590,7 +601,7 @@ class HomePage extends StatelessWidget {
                           _pillarDivider,
                           _buildPillarRow(
                             icon: Icons.near_me_rounded,
-                            iconColor: VaultColors.ink2,
+                            iconColor: Color(0xFF73716A),
                             title: 'LBS Care Centers',
                             subtitle: 'Official warranty service radar near you',
                             value: 'Radar',
@@ -599,7 +610,7 @@ class HomePage extends StatelessWidget {
                           _pillarDivider,
                           _buildPillarRow(
                             icon: Icons.currency_exchange_rounded,
-                            iconColor: VaultColors.accent,
+                            iconColor: Color(0xFFC0A85C),
                             title: 'Currency & Timezone Exchange',
                             subtitle: 'Live conversion for 4 currencies & 4 zones',
                             value: 'Convert',

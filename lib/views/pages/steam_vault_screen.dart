@@ -2,31 +2,30 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../controllers/steam_controller.dart';
 import '../../controllers/vault_controller.dart';
-import '../../core/constants/colors.dart';
 import '../../core/constants/typography.dart';
 import '../../core/widgets/vault_back_button.dart';
 
 class SteamVaultScreen extends StatelessWidget {
   SteamVaultScreen({super.key});
 
+  // ambil instance controller yang sudah didaftarkan oleh RootBinding
   final SteamController steamController = Get.find<SteamController>();
   final VaultController vaultController = Get.find<VaultController>();
 
+  // tampilkan bottom sheet untuk mengganti dan menyinkronkan steam id baru
   void _showSteamIdSheet(BuildContext context) {
     final ctrl = TextEditingController(text: steamController.steamId.value);
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: VaultColors.card,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
+      backgroundColor: Color(0xFFFFFFFF),
+      
       builder: (ctx) => Padding(
         padding: EdgeInsets.only(
           left: 20,
           right: 20,
           top: 20,
-          bottom: MediaQuery.of(ctx).viewInsets.bottom + 24,
+          bottom: MediaQuery.of(ctx).viewInsets.bottom + 0,
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -52,16 +51,17 @@ class SteamVaultScreen extends StatelessWidget {
             ElevatedButton.icon(
               onPressed: () {
                 Navigator.pop(ctx);
+                // panggil syncAccount dengan steam id baru dari textfield
                 steamController.syncAccount(ctrl.text);
               },
               icon: const Icon(Icons.sync_rounded),
               label: const Text('Sync Steam Inventory'),
               style: ElevatedButton.styleFrom(
-                backgroundColor: VaultColors.primaryButton,
-                foregroundColor: VaultColors.primaryButtonInk,
+                backgroundColor: Color(0xFF141413),
+                foregroundColor: Color(0xFFFFFFFF),
                 padding: const EdgeInsets.symmetric(vertical: 15),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(0),
                 ),
               ),
             ),
@@ -74,15 +74,16 @@ class SteamVaultScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: VaultColors.background,
+      // warna background halaman steam vault
+      backgroundColor: Color(0xFFFAF9F6),
       appBar: AppBar(
-        backgroundColor: VaultColors.background,
+        backgroundColor: Color(0xFFFAF9F6),
         elevation: 0,
         leading: const VaultBackButton(),
         title: Text('Steam & Gaming Vault', style: VaultTypography.sectionTitle),
         actions: [
           IconButton(
-            icon: const Icon(Icons.link_rounded, color: VaultColors.ink),
+            icon: const Icon(Icons.link_rounded, color: Color(0xFF141413)),
             tooltip: 'Ganti SteamID64',
             onPressed: () => _showSteamIdSheet(context),
           ),
@@ -94,10 +95,10 @@ class SteamVaultScreen extends StatelessWidget {
                       height: 18,
                       child: CircularProgressIndicator(
                         strokeWidth: 2,
-                        color: VaultColors.accent,
+                        color: Color(0xFFC0A85C),
                       ),
                     )
-                  : const Icon(Icons.refresh_rounded, color: VaultColors.ink),
+                  : const Icon(Icons.refresh_rounded, color: Color(0xFF141413)),
               onPressed: steamController.isRefreshing.value
                   ? null
                   : () => steamController.syncAccount(steamController.steamId.value),
@@ -105,6 +106,7 @@ class SteamVaultScreen extends StatelessWidget {
           ),
         ],
       ),
+      // obx otomatis membangun ulang bagian ini saat state di steamController berubah
       body: Obx(
         () => Column(
           children: [
@@ -114,7 +116,7 @@ class SteamVaultScreen extends StatelessWidget {
                 width: double.infinity,
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  color: VaultColors.ink,
+                  color: Color(0xFF141413),
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Column(
@@ -128,7 +130,7 @@ class SteamVaultScreen extends StatelessWidget {
                           style: VaultTypography.mono(
                             fontSize: 10,
                             letterSpacing: 1.1,
-                            color: VaultColors.accent,
+                            color: Color(0xFFC0A85C),
                           ),
                         ),
                         GestureDetector(
@@ -156,13 +158,14 @@ class SteamVaultScreen extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       steamController.syncStatus.value,
-                      style: VaultTypography.sans(fontSize: 11, color: VaultColors.ink3),
+                      style: VaultTypography.sans(fontSize: 11, color: Color(0xFFA6A49B)),
                     ),
                   ],
                 ),
               ),
             ),
             Expanded(
+              // listview.builder merender kartu item steam sesuoai jumlah data di controller
               child: ListView.builder(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 itemCount: steamController.assets.length,
@@ -172,27 +175,19 @@ class SteamVaultScreen extends StatelessWidget {
                     margin: const EdgeInsets.only(bottom: 10),
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: VaultColors.card,
+                      // warna card item steam
+                      color: Color(0xFFFFFFFF),
                       borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: VaultColors.hairline),
+                      border: Border.all(color: Color(0xFFEBE8E0)),
                     ),
                     child: Row(
                       children: [
-                        Container(
-                          width: 48,
-                          height: 48,
-                          padding: const EdgeInsets.all(4),
-                          decoration: BoxDecoration(
-                            color: VaultColors.cardHover,
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: Image.network(
-                            item.imageUrl,
-                            fit: BoxFit.contain,
-                            errorBuilder: (_, _, _) => const Icon(
-                              Icons.sports_esports_rounded,
-                              color: VaultColors.accent,
-                            ),
+                        Text(
+                          vaultController.formatAmount(item.priceUsd),
+                          style: VaultTypography.mono(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w700,
+                            
                           ),
                         ),
                         const SizedBox(width: 12),
@@ -205,11 +200,26 @@ class SteamVaultScreen extends StatelessWidget {
                             ],
                           ),
                         ),
-                        Text(
-                          vaultController.formatAmount(item.priceUsd),
-                          style: VaultTypography.mono(
-                            fontSize: 12.5,
-                            fontWeight: FontWeight.w700,
+                        // konversi harga usd item ke mata uang aktif lewat vaultController
+                        Container(
+                          
+                          
+                          width: 48,
+                          height: 48,
+                          padding: const EdgeInsets.all(4),
+                          decoration: BoxDecoration(
+                            color: Color(0xFFF4F3EE),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          // tampilkan gambar item dari internet dengan ikon fallback jika gagal muat
+                          
+                          child: Image.network(
+                            item.imageUrl,
+                            fit: BoxFit.contain,
+                            errorBuilder: (_, _, _) => const Icon(
+                              Icons.sports_esports_rounded,
+                              color: Color(0xFFC0A85C),
+                            ),
                           ),
                         ),
                       ],

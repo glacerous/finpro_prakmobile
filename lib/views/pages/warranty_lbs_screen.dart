@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_map/flutter_map.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:latlong2/latlong.dart';
 import '../../core/constants/colors.dart';
 import '../../core/constants/typography.dart';
 import '../../core/widgets/valto_mascot.dart';
@@ -18,11 +20,15 @@ class WarrantyLbsScreen extends StatefulWidget {
 }
 
 class _WarrantyLbsScreenState extends State<WarrantyLbsScreen> {
+  static const LatLng _jogjaCenter = LatLng(-7.774, 110.391);
+
+  final MapController _mapController = MapController();
   Position? _userPosition;
   bool _isLoading = false;
   String _selectedBrand = 'All';
   LocationData? _selectedCenter;
 
+  // cek status gps dan izin lokasi lalu ambil koordinat user saat ini
   Future<void> _locateUser() async {
     HapticFeedback.lightImpact();
     setState(() => _isLoading = true);
@@ -34,7 +40,7 @@ class _WarrantyLbsScreenState extends State<WarrantyLbsScreen> {
           VaultToast.show(
             context,
             icon: Icons.location_off_outlined,
-            iconColor: VaultColors.neg,
+            iconColor: Color(0xFFDC2626),
             message: 'GPS tidak aktif.',
           );
         }
@@ -49,7 +55,7 @@ class _WarrantyLbsScreenState extends State<WarrantyLbsScreen> {
             VaultToast.show(
               context,
               icon: Icons.location_off_outlined,
-              iconColor: VaultColors.neg,
+              iconColor: Color(0xFFDC2626),
               message: 'Permission lokasi ditolak.',
             );
           }
@@ -62,7 +68,7 @@ class _WarrantyLbsScreenState extends State<WarrantyLbsScreen> {
           VaultToast.show(
             context,
             icon: Icons.location_off_outlined,
-            iconColor: VaultColors.neg,
+            iconColor: Color(0xFFDC2626),
             message: 'Permission lokasi diblokir.',
           );
         }
@@ -87,12 +93,13 @@ class _WarrantyLbsScreenState extends State<WarrantyLbsScreen> {
         VaultToast.show(
           context,
           icon: Icons.location_off_outlined,
-          iconColor: VaultColors.neg,
+          iconColor: Color(0xFFDC2626),
           message: 'Gagal mendapatkan koordinat GPS.',
         );
         return;
       }
       setState(() => _userPosition = pos);
+      _mapController.move(LatLng(pos.latitude, pos.longitude), 13.5);
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
@@ -116,6 +123,7 @@ class _WarrantyLbsScreenState extends State<WarrantyLbsScreen> {
     return DateTime(date.year, date.month, date.day, time.hour, time.minute);
   }
 
+  // validasi waktu harus di masa depan lalu jadwalkan notifikasi pengingat ke target lokasi
   Future<void> _handleScheduleReminder(LocationData target) async {
     final picked = await _pickDateTime();
     if (picked == null || !mounted) return;
@@ -124,7 +132,7 @@ class _WarrantyLbsScreenState extends State<WarrantyLbsScreen> {
       VaultToast.show(
         context,
         icon: Icons.error_outline_rounded,
-        iconColor: VaultColors.neg,
+        iconColor: Color(0xFFDC2626),
         message: 'Pilih waktu di masa depan.',
       );
       return;
@@ -145,21 +153,29 @@ class _WarrantyLbsScreenState extends State<WarrantyLbsScreen> {
         icon: Icons.alarm_on_outlined,
         message: 'Reminder ${target.name} diset jam $hh:$mm',
       );
-    } catch (e) {
+    } catch (_) {
       if (mounted) {
         VaultToast.show(
           context,
           icon: Icons.error_outline_rounded,
-          iconColor: VaultColors.neg,
+          iconColor: Color(0xFFDC2626),
           message: 'Gagal menjadwalkan reminder.',
         );
       }
     }
   }
 
+  void _selectCenter(LocationData loc) {
+    HapticFeedback.selectionClick();
+    final isSame = _selectedCenter?.name == loc.name;
+    setState(() => _selectedCenter = isSame ? null : loc);
+    if (!isSame) _mapController.move(LatLng(loc.lat, loc.lng), 14.5);
+  }
+
   @override
   Widget build(BuildContext context) {
     final brands = ['All', 'Asus', 'Apple', 'Samsung', 'Xiaomi', 'Lenovo', 'Sony'];
+    // hitung jarak dari koordinat user ke tiap service center lalu urutkan dari yang terdekat
     final filtered = dummyLocations
         .where((loc) => _selectedBrand == 'All' || loc.brand == _selectedBrand)
         .map((loc) {
@@ -180,16 +196,19 @@ class _WarrantyLbsScreenState extends State<WarrantyLbsScreen> {
       );
     }
 
+    final nearCount = filtered
+        .where((e) => e['dist'] != null && (e['dist'] as double) < 2000)
+        .length;
     final defaultTarget = filtered.isNotEmpty
         ? filtered.first['loc'] as LocationData
         : dummyLocations.first;
     final reminderTarget = _selectedCenter ?? defaultTarget;
 
     return Scaffold(
-      backgroundColor: VaultColors.background,
+      backgroundColor: Color(0xFFFAF9F6),
       appBar: widget.showBack
           ? AppBar(
-              backgroundColor: VaultColors.background,
+              backgroundColor: Color(0xFFFAF9F6),
               elevation: 0,
               leading: const VaultBackButton(),
               title: Text('LBS Care Centers', style: VaultTypography.sectionTitle),
@@ -198,19 +217,20 @@ class _WarrantyLbsScreenState extends State<WarrantyLbsScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            // Top 25% Glance Header
+            // header ringkas di 25% atas layar (status ramah untuk user)
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
               child: Container(
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: VaultColors.card,
+                  // warna card header radar
+                  color: Color(0xFFFFFFFF),
                   borderRadius: BorderRadius.circular(18),
-                  border: Border.all(color: VaultColors.hairline),
+                  border: Border.all(color: Color(0xFFEBE8E0)),
                 ),
                 child: Row(
                   children: [
-                    const ValtoMascot(size: 48, mood: ValtoMood.detective),
+                    const ValtoMascot(size: 44, mood: ValtoMood.detective),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Column(
@@ -221,42 +241,94 @@ class _WarrantyLbsScreenState extends State<WarrantyLbsScreen> {
                             style: VaultTypography.mono(
                               fontSize: 10,
                               letterSpacing: 1.2,
-                              color: VaultColors.accentWarm,
+                              color: Color(0xFFD97706),
                               fontWeight: FontWeight.w700,
                             ),
                           ),
                           const SizedBox(height: 3),
                           Text(
                             _userPosition == null
-                                ? 'Yogyakarta Directory (${dummyLocations.length} centers)'
-                                : '${_userPosition!.latitude.toStringAsFixed(4)}, '
-                                    '${_userPosition!.longitude.toStringAsFixed(4)}',
-                            style: VaultTypography.mono(fontSize: 12, fontWeight: FontWeight.w600),
+                                ? 'Tekan GPS Terdekat untuk urutkan lokasi'
+                                : 'Lokasi aktif · $nearCount tempat dekatmu (< 2 km)',
+                            style: VaultTypography.sans(
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                         ],
                       ),
-                    ),
-                    IconButton(
-                      icon: const Icon(Icons.notifications_active_outlined, color: VaultColors.ink),
-                      onPressed: () async {
-                        await NotificationService().showInstantNotification(
-                          title: 'VAULTED Warranty Sentinel',
-                          body: 'Service center resmi siap untuk klaim garansi.',
-                        );
-                        if (context.mounted) {
-                          VaultToast.show(context, message: 'Notifikasi garansi dikirim!');
-                        }
-                      },
                     ),
                   ],
                 ),
               ),
             ),
 
-            // Service Center List (tap card untuk pilih tujuan reminder)
+            // peta mini openstreetmap untuk lihat posisi dan tap pin service center
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(18),
+                child: SizedBox(
+                  height: 180,
+                  child: FlutterMap(
+                    mapController: _mapController,
+                    options: MapOptions(
+                      initialCenter: _jogjaCenter,
+                      initialZoom: 12.8,
+                    ),
+                    children: [
+                      TileLayer(
+                        urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                        userAgentPackageName: 'com.vaulted.vaulted',
+                      ),
+                      MarkerLayer(
+                        markers: [
+                          ...filtered.map((item) {
+                            final loc = item['loc'] as LocationData;
+                            final dist = item['dist'] as double?;
+                            final isNear = dist != null && dist < 2000;
+                            final isSelected = _selectedCenter?.name == loc.name;
+                            return Marker(
+                              point: LatLng(loc.lat, loc.lng),
+                              width: 36,
+                              height: 36,
+                              child: GestureDetector(
+                                onTap: () => _selectCenter(loc),
+                                child: Icon(
+                                  Icons.location_on_rounded,
+                                  size: isSelected ? 34 : 28,
+                                  color: isSelected
+                                      ? Color(0xFF141413)
+                                      : (isNear ? Color(0xFF16A34A) : Color(0xFFD97706)),
+                                ),
+                              ),
+                            );
+                          }),
+                          if (_userPosition != null)
+                            Marker(
+                              point: LatLng(_userPosition!.latitude, _userPosition!.longitude),
+                              width: 28,
+                              height: 28,
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  color: Colors.blue,
+                                  shape: BoxShape.circle,
+                                  border: Border.all(color: Colors.white, width: 2.5),
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+
+            // daftar service center terdekat
             Expanded(
               child: ListView.builder(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                 itemCount: filtered.length,
                 itemBuilder: (context, index) {
                   final loc = filtered[index]['loc'] as LocationData;
@@ -264,20 +336,18 @@ class _WarrantyLbsScreenState extends State<WarrantyLbsScreen> {
                   final isNear = dist != null && dist < 2000;
                   final isSelected = _selectedCenter?.name == loc.name;
                   return GestureDetector(
-                    onTap: () {
-                      HapticFeedback.selectionClick();
-                      setState(() => _selectedCenter = isSelected ? null : loc);
-                    },
+                    onTap: () => _selectCenter(loc),
                     child: Container(
                       margin: const EdgeInsets.only(bottom: 10),
                       padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
-                        color: isNear ? VaultColors.posBg : VaultColors.card,
+                        // warna card daftar service center
+                        color: isNear ? Color(0xFFDCFCE7) : Color(0xFFFFFFFF),
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(
                           color: isSelected
-                              ? VaultColors.ink
-                              : (isNear ? VaultColors.pos : VaultColors.hairline),
+                              ? Color(0xFF141413)
+                              : (isNear ? Color(0xFF16A34A) : Color(0xFFEBE8E0)),
                           width: isSelected ? 1.5 : 1,
                         ),
                       ),
@@ -287,7 +357,7 @@ class _WarrantyLbsScreenState extends State<WarrantyLbsScreen> {
                             width: 40,
                             height: 40,
                             decoration: BoxDecoration(
-                              color: VaultColors.cardHover,
+                              color: Color(0xFFF4F3EE),
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: Icon(
@@ -295,8 +365,8 @@ class _WarrantyLbsScreenState extends State<WarrantyLbsScreen> {
                                   ? Icons.check_circle_rounded
                                   : Icons.build_circle_outlined,
                               color: isSelected
-                                  ? VaultColors.ink
-                                  : (isNear ? VaultColors.pos : VaultColors.accent),
+                                  ? Color(0xFF141413)
+                                  : (isNear ? Color(0xFF16A34A) : Color(0xFFC0A85C)),
                             ),
                           ),
                           const SizedBox(width: 12),
@@ -310,15 +380,29 @@ class _WarrantyLbsScreenState extends State<WarrantyLbsScreen> {
                             ),
                           ),
                           if (dist != null)
-                            Text(
-                              dist < 1000
-                                  ? '${dist.toStringAsFixed(0)} m'
-                                  : '${(dist / 1000).toStringAsFixed(1)} km',
-                              style: VaultTypography.mono(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w700,
-                                color: isNear ? VaultColors.pos : VaultColors.ink,
-                              ),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                Text(
+                                  dist < 1000
+                                      ? '${dist.toStringAsFixed(0)} m'
+                                      : '${(dist / 1000).toStringAsFixed(1)} km',
+                                  style: VaultTypography.mono(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w700,
+                                    color: isNear ? Color(0xFF16A34A) : Color(0xFF141413),
+                                  ),
+                                ),
+                                if (isNear)
+                                  Text(
+                                    'Dekat Kamu',
+                                    style: VaultTypography.sans(
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.w700,
+                                      color: Color(0xFF16A34A),
+                                    ),
+                                  ),
+                              ],
                             ),
                         ],
                       ),
@@ -328,12 +412,12 @@ class _WarrantyLbsScreenState extends State<WarrantyLbsScreen> {
               ),
             ),
 
-            // Bottom 40% Thumb Zone: Brand Filter Dock + GPS & Reminder Controls
+            // area kontrol bawah (thumb zone): filter brand, tes notif, gps & reminder
             Container(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+              padding: const EdgeInsets.fromLTRB(16, 10, 16, 14),
               decoration: const BoxDecoration(
-                color: VaultColors.card,
-                border: Border(top: BorderSide(color: VaultColors.hairline)),
+                color: Color(0xFFFFFFFF),
+                border: Border(top: BorderSide(color: Color(0xFFEBE8E0))),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -341,34 +425,69 @@ class _WarrantyLbsScreenState extends State<WarrantyLbsScreen> {
                   SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
                     child: Row(
-                      children: brands.map((b) {
-                        final sel = _selectedBrand == b;
-                        return GestureDetector(
-                          onTap: () {
-                            HapticFeedback.selectionClick();
-                            setState(() => _selectedBrand = b);
+                      children: [
+                        ...brands.map((b) {
+                          final sel = _selectedBrand == b;
+                          return GestureDetector(
+                            onTap: () {
+                              HapticFeedback.selectionClick();
+                              setState(() => _selectedBrand = b);
+                            },
+                            child: Container(
+                              margin: const EdgeInsets.only(right: 8),
+                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                              decoration: BoxDecoration(
+                                color: sel ? Color(0xFF141413) : Color(0xFFF4F3EE),
+                                borderRadius: BorderRadius.circular(18),
+                              ),
+                              child: Text(
+                                b,
+                                style: VaultTypography.sans(
+                                  fontSize: 11.5,
+                                  fontWeight: FontWeight.w600,
+                                  color: sel ? Colors.white : Color(0xFF73716A),
+                                ),
+                              ),
+                            ),
+                          );
+                        }),
+                        GestureDetector(
+                          onTap: () async {
+                            await NotificationService().showInstantNotification(
+                              title: 'VAULTED Warranty Sentinel',
+                              body: 'Service center resmi siap untuk klaim garansi.',
+                            );
+                            if (context.mounted) {
+                              VaultToast.show(context, message: 'Notifikasi garansi dikirim!');
+                            }
                           },
                           child: Container(
-                            margin: const EdgeInsets.only(right: 8),
                             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                             decoration: BoxDecoration(
-                              color: sel ? VaultColors.ink : VaultColors.cardHover,
+                              color: Color(0xFFFEF3C7),
                               borderRadius: BorderRadius.circular(18),
                             ),
                             child: Text(
-                              b,
+                              'Tes Notif',
                               style: VaultTypography.sans(
                                 fontSize: 11.5,
                                 fontWeight: FontWeight.w600,
-                                color: sel ? Colors.white : VaultColors.ink2,
+                                color: Color(0xFFD97706),
                               ),
                             ),
                           ),
-                        );
-                      }).toList(),
+                        ),
+                      ],
                     ),
                   ),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Tujuan reminder: ${reminderTarget.name} (tap peta/kartu)',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: VaultTypography.cardSub,
+                  ),
+                  const SizedBox(height: 8),
                   Row(
                     children: [
                       Expanded(
@@ -377,7 +496,7 @@ class _WarrantyLbsScreenState extends State<WarrantyLbsScreen> {
                           icon: const Icon(Icons.my_location, size: 16),
                           label: Text(_isLoading ? 'Locating...' : 'GPS Terdekat'),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: VaultColors.accent,
+                            backgroundColor: Color(0xFFC0A85C),
                             foregroundColor: Colors.white,
                             padding: const EdgeInsets.symmetric(vertical: 14),
                             elevation: 0,
@@ -394,8 +513,8 @@ class _WarrantyLbsScreenState extends State<WarrantyLbsScreen> {
                           icon: const Icon(Icons.alarm, size: 16),
                           label: const Text('Set Reminder'),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: VaultColors.primaryButton,
-                            foregroundColor: VaultColors.primaryButtonInk,
+                            backgroundColor: Color(0xFF141413),
+                            foregroundColor: Color(0xFFFFFFFF),
                             padding: const EdgeInsets.symmetric(vertical: 14),
                             elevation: 0,
                             shape: RoundedRectangleBorder(

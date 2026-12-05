@@ -13,14 +13,17 @@ import 'app_routes.dart';
 class RootBinding extends Bindings {
   @override
   void dependencies() {
+    // lazyPut artinya controller baru dibuat di ram saat pertama kali dipanggil get.find()
     Get.lazyPut<VaultController>(() => VaultController());
     Get.lazyPut<SteamController>(() => SteamController());
   }
 }
 
+// daftar semua rute halaman getx beserta binding-nya
 class AppPages {
   static final routes = [
     GetPage(name: AppRoutes.login, page: () => const LoginPage()),
+    // rootpage pakai rootbinding karena jadi gerbang utama setelah login
     GetPage(name: AppRoutes.root, page: () => const RootPage(), binding: RootBinding()),
     GetPage(name: AppRoutes.steam, page: () => SteamVaultScreen()),
     GetPage(name: AppRoutes.inventory, page: () => InventoryScreen()),

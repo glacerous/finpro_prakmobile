@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import '../../core/constants/colors.dart';
 import '../../core/constants/typography.dart';
 import '../../models/user.dart';
 import 'home_page.dart';
@@ -48,13 +47,13 @@ class _RootPageState extends State<RootPage> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
               decoration: BoxDecoration(
-                color: isSelected ? VaultColors.cardHover : Colors.transparent,
+                color: isSelected ? Color(0xFFF4F3EE) : Colors.transparent,
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Icon(
                 isSelected ? activeIcon : icon,
                 size: 20,
-                color: customColor ?? (isSelected ? VaultColors.ink : VaultColors.ink2),
+                color: customColor ?? (isSelected ? Color(0xFF141413) : Color(0xFF73716A)),
               ),
             ),
             const SizedBox(height: 3),
@@ -63,7 +62,7 @@ class _RootPageState extends State<RootPage> {
               style: VaultTypography.sans(
                 fontSize: 10,
                 fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                color: customColor ?? (isSelected ? VaultColors.ink : VaultColors.ink2),
+                color: customColor ?? (isSelected ? Color(0xFF141413) : Color(0xFF73716A)),
               ),
             ),
           ],
@@ -76,6 +75,7 @@ class _RootPageState extends State<RootPage> {
   Widget build(BuildContext context) {
     final String nama = (Get.arguments as String?) ?? user1.nama;
 
+    // daftar halaman yang ditampilkan sesuai tab bottom bar yang dipilih
     final List<Widget> pages = [
       HomePage(nama: nama),
       const WarrantyLbsScreen(),
@@ -84,16 +84,17 @@ class _RootPageState extends State<RootPage> {
     ];
 
     return Scaffold(
-      backgroundColor: VaultColors.background,
+      backgroundColor: Color(0xFFFAF9F6),
       // indexedstack menjaga state tiap tab tetap hidup saat pindah tab
       body: IndexedStack(
         index: _selectedIndex,
         children: pages,
       ),
+      // bar navigasi bawah untuk pindah antar 4 tab utama dan tombol logout
       bottomNavigationBar: Container(
         decoration: const BoxDecoration(
-          color: VaultColors.card,
-          border: Border(top: BorderSide(color: VaultColors.hairline, width: 1)),
+          color: Color(0xFFFFFFFF),
+          border: Border(top: BorderSide(color: Color(0xFFEBE8E0), width: 1)),
         ),
         child: SafeArea(
           top: false,
@@ -133,7 +134,7 @@ class _RootPageState extends State<RootPage> {
                   activeIcon: Icons.logout_rounded,
                   isAction: true,
                   onAction: () => ProfilePage.showLogoutSheet(context),
-                  customColor: VaultColors.neg,
+                  customColor: Color(0xFFDC2626),
                 ),
               ],
             ),

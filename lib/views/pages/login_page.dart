@@ -52,6 +52,7 @@ class _LoginPageState extends State<LoginPage>
 
     if (username == user1.username && password == user1.password) {
       HapticFeedback.lightImpact();
+      // simpan sesi login lalu pindah ke root dan hapus halaman login dari stack
       final loginData = await SharedPreferences.getInstance();
       await loginData.setBool('loginData', true);
       Get.offAllNamed(AppRoutes.root, arguments: user1.nama);
@@ -61,7 +62,7 @@ class _LoginPageState extends State<LoginPage>
       VaultToast.show(
         context,
         icon: Icons.error_outline_rounded,
-        iconColor: VaultColors.neg,
+        iconColor: Color(0xFFDC2626),
         message: 'Username atau Password salah.',
       );
     }
@@ -85,25 +86,26 @@ class _LoginPageState extends State<LoginPage>
     return TextField(
       controller: controller,
       obscureText: obscure,
-      style: VaultTypography.sans(fontSize: 14, color: VaultColors.ink),
+      style: VaultTypography.sans(fontSize: 14, color: Color(0xFF141413)),
       decoration: InputDecoration(
         hintText: hint,
-        hintStyle: VaultTypography.sans(fontSize: 13, color: VaultColors.ink3),
-        prefixIcon: Icon(icon, size: 18, color: VaultColors.ink2),
+        hintStyle: VaultTypography.sans(fontSize: 13, color: Color(0xFFA6A49B)),
+        prefixIcon: Icon(icon, size: 18, color: Color(0xFF73716A)),
         suffixIcon: suffix,
         filled: true,
-        fillColor: VaultColors.background,
+        // warna isi kotak input username & password
+        fillColor: const Color(0xFFFAF9F6),
         contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(
-            color: isLoginFailed ? VaultColors.neg : VaultColors.hairline,
+            color: isLoginFailed ? Color(0xFFDC2626) : Color(0xFFEBE8E0),
           ),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(
-            color: isLoginFailed ? VaultColors.neg : VaultColors.hairline,
+            color: isLoginFailed ? Color(0xFFDC2626) : Color(0xFFEBE8E0),
             width: isLoginFailed ? 1.5 : 1,
           ),
         ),
@@ -115,30 +117,37 @@ class _LoginPageState extends State<LoginPage>
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
+        // gradasi warna latar halaman login dari atas ke bawah
         decoration: const BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              VaultColors.sunsetTop,
-              VaultColors.sunsetMid,
-              VaultColors.sunsetBottom,
+              Color(0xFFFFF6EE),
+              Color(0xFFFFF1E4),
+              Color(0xFFFAF9F6),
             ],
           ),
         ),
         child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
+          child: LayoutBuilder(
+            builder: (context, constraints) => SingleChildScrollView(
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                child: IntrinsicHeight(
+                  child: Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
                 const SizedBox(height: 16),
                 // Top 25% Glance Only: Wordmark & Mascot
                 Center(
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
                     decoration: BoxDecoration(
-                      color: VaultColors.badgeBg,
+                      color: Color(0xFFFEF3C7),
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Text(
@@ -147,7 +156,7 @@ class _LoginPageState extends State<LoginPage>
                         fontSize: 10,
                         fontWeight: FontWeight.w600,
                         letterSpacing: 1.5,
-                        color: VaultColors.accentWarm,
+                        color: Color(0xFFD97706),
                       ),
                     ),
                   ),
@@ -160,7 +169,7 @@ class _LoginPageState extends State<LoginPage>
                     fontSize: 32,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 6,
-                    color: VaultColors.ink,
+                    color: Color(0xFF141413),
                   ),
                 ),
                 const Spacer(),
@@ -177,15 +186,17 @@ class _LoginPageState extends State<LoginPage>
                 ),
                 const Spacer(),
                 // Bottom 40% Thumb Touch Zone
+                // kartu putih berisi input username, password, dan tombol login
                 Container(
                   padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
-                    color: VaultColors.card,
+                    // warna card form login
+                    color: Color(0xFFFFFFFF),
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: VaultColors.hairline),
+                    border: Border.all(color: Color(0xFFEBE8E0)),
                     boxShadow: [
                       BoxShadow(
-                        color: VaultColors.ink.withValues(alpha: 0.04),
+                        color: Color(0xFF141413).withValues(alpha: 0.04),
                         blurRadius: 20,
                         offset: const Offset(0, 8),
                       ),
@@ -211,18 +222,19 @@ class _LoginPageState extends State<LoginPage>
                                 ? Icons.visibility_off_outlined
                                 : Icons.visibility_outlined,
                             size: 18,
-                            color: VaultColors.ink2,
+                            color: const Color.fromARGB(255, 106, 106, 115),
                           ),
                           onPressed: () =>
                               setState(() => _obscurePassword = !_obscurePassword),
                         ),
                       ),
                       const SizedBox(height: 16),
+                      // tombol utama untuk submit login
                       ElevatedButton(
                         onPressed: _login,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: VaultColors.primaryButton,
-                          foregroundColor: VaultColors.primaryButtonInk,
+                          backgroundColor: Color(0xFF141413),
+                          foregroundColor: Color(0xFFFFFFFF),
                           padding: const EdgeInsets.symmetric(vertical: 16),
                           elevation: 0,
                           shape: RoundedRectangleBorder(
@@ -241,8 +253,12 @@ class _LoginPageState extends State<LoginPage>
                     ],
                   ),
                 ),
-                const SizedBox(height: 12),
-              ],
+                        const SizedBox(height: 12),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
             ),
           ),
         ),

@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
 import 'package:intl/intl.dart';
@@ -78,4 +79,14 @@ class VaultController extends GetxController {
 
   String formatAmount(double usdAmount) =>
       '$currencyPrefix${formatRawNumber(usdAmount)}';
+
+  // kembalikan warna status garansi: merah jika lewat, kuning <= 6 bulan, hijau jika aman
+  static (Color bg, Color fg) warrantyColors(String expiryDate) {
+    try {
+      final days = DateTime.parse(expiryDate).difference(DateTime.now()).inDays;
+      if (days < 0) return (const Color(0xFFFEE2E2), Color(0xFFDC2626));
+      if (days <= 180) return (Color(0xFFFEF3C7), Color(0xFFD97706));
+    } catch (_) {}
+    return (Color(0xFFDCFCE7), Color(0xFF16A34A));
+  }
 }

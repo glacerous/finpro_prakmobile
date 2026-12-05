@@ -1,3 +1,4 @@
+// daftar konstanta nama alamat halaman (named routes) biar tidak typo saat pindah halaman
 abstract class AppRoutes {
   static const String login = '/login';
   static const String root = '/root';

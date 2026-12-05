@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'core/constants/colors.dart';
 import 'models/vault_item.dart';
 import 'routes/app_pages.dart';
 import 'routes/app_routes.dart';
@@ -28,8 +27,8 @@ class MainApp extends StatelessWidget {
       title: 'VAULTED',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        scaffoldBackgroundColor: VaultColors.background,
-        colorScheme: ColorScheme.fromSeed(seedColor: VaultColors.accent),
+        scaffoldBackgroundColor: Color(0xFFFAF9F6),
+        colorScheme: ColorScheme.fromSeed(seedColor: Color(0xFFC0A85C)),
       ),
       initialRoute: AppRoutes.login,
       getPages: AppPages.routes,
